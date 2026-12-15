@@ -96275,13 +96275,13 @@ Keytab
 Managed by
 
     */
-    ManagedbyHost *string `json:"managedby_host,omitempty"`
+    ManagedbyHost *[]string `json:"managedby_host,omitempty"`
   
     /*
 Managing
 
     */
-    ManagingHost *string `json:"managing_host,omitempty"`
+    ManagingHost *[]string `json:"managing_host,omitempty"`
   
     /*
 Users allowed to retrieve keytab
@@ -98222,15 +98222,10 @@ func (out *Host) UnmarshalJSON(data []byte) error {
     }
     
       if plainOk {
-        out.ManagedbyHost = &plainV
+        out.ManagedbyHost = &[]string{plainV}
       } else if sliceOk {
         
-          if len(sliceV) == 1 {
-            out.ManagedbyHost = &sliceV[0]
-          } else if len(sliceV) > 1 {
-            return fmt.Errorf("unexpected value for field ManagedbyHost: %v; expected at most one element", raw)
-          }
-        
+        out.ManagedbyHost = &sliceV
       } else {
         return fmt.Errorf("unexpected value for field ManagedbyHost: %v (%v)", raw, reflect.TypeOf(raw))
       }
@@ -98262,15 +98257,10 @@ func (out *Host) UnmarshalJSON(data []byte) error {
     }
     
       if plainOk {
-        out.ManagingHost = &plainV
+        out.ManagingHost = &[]string{plainV}
       } else if sliceOk {
         
-          if len(sliceV) == 1 {
-            out.ManagingHost = &sliceV[0]
-          } else if len(sliceV) > 1 {
-            return fmt.Errorf("unexpected value for field ManagingHost: %v; expected at most one element", raw)
-          }
-        
+        out.ManagingHost = &sliceV
       } else {
         return fmt.Errorf("unexpected value for field ManagingHost: %v (%v)", raw, reflect.TypeOf(raw))
       }

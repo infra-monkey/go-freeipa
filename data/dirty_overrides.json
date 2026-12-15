@@ -59,7 +59,8 @@
     "host": {
       "params": {
         "managedby_host": {
-          "required": false
+          "required": false,
+          "multivalue": true
         },
         "ipaallowedtoperform_write_delegation_user": {
           "required": false
@@ -72,6 +73,10 @@
         },
         "ipaallowedtoperform_write_delegation_hostgroup": {
           "required": false
+        },
+        "managing_host": {
+          "required": false,
+          "multivalue": true
         }
       }
     },
